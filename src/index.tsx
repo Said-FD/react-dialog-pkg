@@ -35,9 +35,10 @@ type IDialog = {
   confirmButtonClassNames?: string;
   cancelButtonClassNames?: string;
   title?: string | ReactNode;
-  showCloseButton?: boolean;
   confirmButtonText?: string | ReactNode;
   cancelButtonText?: string | ReactNode;
+  showCloseButton?: boolean;
+  closeOnClickOutside?: boolean;
   isConfirmButtonDisabled?: boolean;
   isCancelButtonDisabled?: boolean;
   minWidth?: string;
@@ -168,9 +169,10 @@ export const Dialog = ({
   confirmButtonClassNames,
   cancelButtonClassNames,
   title,
-  showCloseButton = true,
   confirmButtonText,
   cancelButtonText,
+  showCloseButton = true,
+  closeOnClickOutside = false,
   isConfirmButtonDisabled = false,
   isCancelButtonDisabled = false,
   minWidth,
@@ -219,11 +221,26 @@ export const Dialog = ({
   additionalFooterButtons,
 }: IDialog) => {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
+  const innerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (dialogRef && isDialogOpen) dialogRef.current?.showModal();
-    if (dialogRef && !isDialogOpen) dialogRef.current?.close();
-  }, [isDialogOpen, dialogRef]);
+    if (dialogRef.current && isDialogOpen) dialogRef.current.showModal();
+    if (dialogRef.current && !isDialogOpen) dialogRef.current.close();
+  }, [dialogRef, isDialogOpen]);
+
+  useEffect((): void | (() => void) => {
+    if (closeOnClickOutside) {
+      const callback = (event: PointerEvent) => {
+        if (innerRef.current && !innerRef.current.contains(event.target as Node)) {
+          setIsDialogOpen(false);
+        }
+      };
+      document.addEventListener('pointerdown', callback);
+      return () => {
+        document.removeEventListener('pointerdown', callback);
+      };
+    }
+  }, [innerRef]);
 
   const dialogUserStyles = {
     ...dialogStyles,
@@ -320,6 +337,7 @@ export const Dialog = ({
         <style>{styleElementCss}</style>
       )}
       <div
+        ref={innerRef}
         style={innerUserStyles}
         className={`${styles.inner}${innerClassNames
           ? ` ${innerClassNames}` : ''}`}

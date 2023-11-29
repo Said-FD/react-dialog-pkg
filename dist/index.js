@@ -97,15 +97,28 @@ const getStyleElementCSS = (classNames, userStyles) => {
     ];
     return mergeVanillaCSS(styles, classNames);
 };
-const Dialog = ({ isDialogOpen, setIsDialogOpen, escKeyAction, closeButtonAction, confirmButtonAction, cancelButtonAction, dialogCloseAction, children, theme = 'light', dialogClassNames, innerClassNames, headerClassNames, titleClassNames, closeButtonClassNames, bodyClassNames, footerClassNames, confirmButtonClassNames, cancelButtonClassNames, title, showCloseButton = true, confirmButtonText, cancelButtonText, isConfirmButtonDisabled = false, isCancelButtonDisabled = false, minWidth, width, maxWidth, minHeight, height, maxHeight, padding, fontFamily, surfaceColor, onSurfaceColor, border, borderRadius, outline, boxShadow, titleFontSize, titleFontWeight, titleFontStyle, titleLineHeight, dialogStyles, headerStyles, bodyStyles, footerStyles, footerDirection, buttonsAlign, buttonsStyles, buttonsHoverStyles, buttonsActiveStyles, confirmButtonStyles, confirmButtonHoverStyles, confirmButtonActiveStyles, confirmButtonAriaLabel, confirmButtonOrder, cancelButtonStyles, cancelButtonHoverStyles, cancelButtonActiveStyles, cancelButtonAriaLabel, cancelButtonOrder, closeButtonStyles, closeButtonHoverStyles, closeButtonActiveStyles, closeButtonIcon, closeButtonIconStyles, closeButtonAriaLabel = 'close dialog', additionalFooterButtons, }) => {
+const Dialog = ({ isDialogOpen, setIsDialogOpen, escKeyAction, closeButtonAction, confirmButtonAction, cancelButtonAction, dialogCloseAction, children, theme = 'light', dialogClassNames, innerClassNames, headerClassNames, titleClassNames, closeButtonClassNames, bodyClassNames, footerClassNames, confirmButtonClassNames, cancelButtonClassNames, title, confirmButtonText, cancelButtonText, showCloseButton = true, closeOnClickOutside = false, isConfirmButtonDisabled = false, isCancelButtonDisabled = false, minWidth, width, maxWidth, minHeight, height, maxHeight, padding, fontFamily, surfaceColor, onSurfaceColor, border, borderRadius, outline, boxShadow, titleFontSize, titleFontWeight, titleFontStyle, titleLineHeight, dialogStyles, headerStyles, bodyStyles, footerStyles, footerDirection, buttonsAlign, buttonsStyles, buttonsHoverStyles, buttonsActiveStyles, confirmButtonStyles, confirmButtonHoverStyles, confirmButtonActiveStyles, confirmButtonAriaLabel, confirmButtonOrder, cancelButtonStyles, cancelButtonHoverStyles, cancelButtonActiveStyles, cancelButtonAriaLabel, cancelButtonOrder, closeButtonStyles, closeButtonHoverStyles, closeButtonActiveStyles, closeButtonIcon, closeButtonIconStyles, closeButtonAriaLabel = 'close dialog', additionalFooterButtons, }) => {
     const dialogRef = React.useRef(null);
+    const innerRef = React.useRef(null);
     React.useEffect(() => {
-        var _a, _b;
-        if (dialogRef && isDialogOpen)
-            (_a = dialogRef.current) === null || _a === void 0 ? void 0 : _a.showModal();
-        if (dialogRef && !isDialogOpen)
-            (_b = dialogRef.current) === null || _b === void 0 ? void 0 : _b.close();
-    }, [isDialogOpen, dialogRef]);
+        if (dialogRef.current && isDialogOpen)
+            dialogRef.current.showModal();
+        if (dialogRef.current && !isDialogOpen)
+            dialogRef.current.close();
+    }, [dialogRef, isDialogOpen]);
+    React.useEffect(() => {
+        if (closeOnClickOutside) {
+            const callback = (event) => {
+                if (innerRef.current && !innerRef.current.contains(event.target)) {
+                    setIsDialogOpen(false);
+                }
+            };
+            document.addEventListener('pointerdown', callback);
+            return () => {
+                document.removeEventListener('pointerdown', callback);
+            };
+        }
+    }, [innerRef]);
     const dialogUserStyles = Object.assign(Object.assign({}, dialogStyles), { '--minWidth': minWidth, '--width': width, '--maxWidth': maxWidth, '--fontFamily': fontFamily, '--surfaceColor': surfaceColor, '--onSurfaceColor': onSurfaceColor, '--border': border, '--borderRadius': borderRadius, '--outline': outline, '--boxShadow': boxShadow });
     const innerUserStyles = {
         '--minHeight': minHeight,
@@ -162,7 +175,7 @@ const Dialog = ({ isDialogOpen, setIsDialogOpen, escKeyAction, closeButtonAction
     return (React.createElement("dialog", { ref: dialogRef, style: dialogUserStyles, onCancel: handleEscape, onClose: handleCloseEvent, className: `${styles[theme]} ${styles.dialog}${dialogClassNames
             ? ` ${dialogClassNames}` : ''}` },
         styleElementCss && (React.createElement("style", null, styleElementCss)),
-        React.createElement("div", { style: innerUserStyles, className: `${styles.inner}${innerClassNames
+        React.createElement("div", { ref: innerRef, style: innerUserStyles, className: `${styles.inner}${innerClassNames
                 ? ` ${innerClassNames}` : ''}` },
             (title || showCloseButton) && (React.createElement("header", { style: headerStyles, className: `${styles.header}${headerClassNames
                     ? ` ${headerClassNames}` : ''}` },

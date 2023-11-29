@@ -1,6 +1,6 @@
 {
   "name": "@feeng/react-dialog",
-  "version": "0.0.12",
+  "version": "0.1.0",
   "description": "Native HTML dialog as an accessible React component.",
   "main": "dist/index.js",
   "module": "dist/index.es.js",
