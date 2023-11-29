@@ -1,5 +1,5 @@
-See the simple commonly used variant on [GitHub Pages](https://said-fd.github.io/react-dialog).
-CodePen playground is [here](https://codepen.io/frontendmax/pen/LYqBPwj).
+#### See the simple commonly used variant on [GitHub Pages](https://said-fd.github.io/react-dialog).
+#### CodePen playground is [here](https://codepen.io/frontendmax/pen/LYqBPwj).
 
 The main idea behind this component is to use all the benefits of the native `<dialog />` element.\
 With no effort and zero dependencies, we can get a lot of stuff right from the box.
