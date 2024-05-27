@@ -1,10 +1,12 @@
-#### See the simple commonly used variant on [GitHub Pages](https://said-fd.github.io/react-dialog).
-#### CodePen playground is [here](https://codepen.io/frontendmax/pen/LYqBPwj).
+#### See the simple commonly used variant on [GitHub Pages](https://said-fd.github.io/react-dialog)
+
+#### CodePen playground is [here](https://codepen.io/frontendmax/pen/LYqBPwj)
 
 The main idea behind this component is to use all the benefits of the native `<dialog />` element.\
 With no effort and zero dependencies, we can get a lot of stuff right from the box.
 
 Key advantages:
+
 - focus-trap
 - correct positioning and stacking context (always-on-top, no dancing around `position`, `z-index`, DOM structure, and scopes)
 - built-in `show()`, `showModal()`, `close()`, and `cancel()` methods
@@ -20,6 +22,7 @@ Anyway, here is the `<Dialog />` component if you think that you need one `:D`\
 It has simple default styling with two color themes and controls but you can customize it to fit your needs and design.
 
 Simplest example:
+
 ```js
 import { useState } from 'react';
 import { Dialog } from '@feeng/react-dialog';
@@ -41,7 +44,8 @@ const MyComponent = () => {
 };
 ```
 
-#### Component has only two required properties (no defaults):
+#### Component has only two required properties (no defaults)
+
 Property name       | Description               | Type
 --------------------|---------------------------|-----------------------------------------
 **isDialogOpen**    | Dialog visibility flag    | `boolean`
@@ -63,7 +67,8 @@ Don't worry about semantics and a11y of the predefined elements, markup built fr
 
 All predefined buttons handles dialog close by default, and you can add your own handlers for each one.
 
-#### Predefined optional controls:
+#### Predefined optional controls
+
 Property name               | Description                         | Type                  | Default value
 ----------------------------|-------------------------------------|-----------------------|--------------
 **showCloseButton**         | Close X-button visibility           | `boolean`             | `true`
@@ -77,20 +82,22 @@ Property name               | Description                         | Type        
 **isCancelButtonDisabled**  | Disables the button                 | `boolean`             | `false`
 **confirmButtonAriaLabel**  | Handy if button content has no text | `string`              | None
 **cancelButtonAriaLabel**   | Handy if button content has no text | `string`              | None
-**closeButtonAriaLabel**    | Handy if button content has no text | `string`              | `'close dialog'`
+**closeButtonAriaLabel**    | Handy if button content has no text | `string`              | "close dialog"
 
 <br>If these controls are not enough you can add your own into the same dialog footer space.\
 Additional elements will be rendered to the left side of the predefined buttons.\
 Just remember to `setIsDialogOpen(false)` (in most cases) if you passing your own button `:)`
 
-#### Additional footer elements:
+#### Additional footer elements
+
 Property name               | Description                            | Type        | Default value
 ----------------------------|----------------------------------------|-------------|--------------
 **additionalFooterButtons** | Adds anything you want into the footer | `ReactNode` | None
 
 <br>Buttons appearance control is pretty easy.
 
-#### Buttons alignment:
+#### Buttons alignment
+
 Property name          | Description                             | Type     | Default value
 -----------------------|-----------------------------------------|----------|--------------
 **footerDirection**    | Accepts all `flex-direction` CSS values | `string` | `row`
@@ -104,24 +111,27 @@ There are two more actions available, it's possible to add custom handlers on Es
 On Esc key press dialog will close but you can perform what you need when key-down fires.\
 Also, you can fullfil your handler on dialog close which fires on any variant of closing.
 
-#### Dialog closing actions (each of type `() => void`, no defaults):
+#### Dialog closing actions (each of type `() => void`, no defaults)
+
 Property name         | Description
 ----------------------|-------------------------------------
-**escKeyAction**      | Handles Esc `onKeyDown` event       
+**escKeyAction**      | Handles Esc `onKeyDown` event
 **dialogCloseAction** | Handles `<dialog />` `onClose` event
 
 <br>If your dialog should close on overlay click, there is a `closeOnClickOutside` flag.\
 Pay attention please, that this option will work incorrectly if you need to open another dialog right from inside the opened one without closing it (I have no idea why would you need to do this `:]`).\
 `dialogCloseAction` will be triggered on this closing variant as well.
 
-#### Close on overlay click:
+#### Close on overlay click
+
 Property name           | Description                    | Type      | Default value
 ------------------------|--------------------------------|-----------|--------------
 **closeOnClickOutside** | Closes dialog on overlay click | `boolean` | `false`
 
 <br>To switch between the two color themes just change a `theme` value.
 
-#### Theming:
+#### Theming
+
 Property name     | Description                     | Type     | Default value
 ------------------|---------------------------------|----------|--------------
 **theme**         | Could be `light` or `dark` only | `string` | `light`
@@ -131,7 +141,8 @@ Let's get to the styling now.
 
 First set of properties doesn't actually override anything as it utilizing CSS Custom Properties.
 
-#### CSS vars rule set (each of type `string`):
+#### CSS vars rule set (each of type `string`)
+
 Property name       | Description                            | Default value
 --------------------|----------------------------------------|--------------
 **minWidth**        | `min-width`                            | `320px`
@@ -157,10 +168,12 @@ Property name       | Description                            | Default value
 
 Initially, `::backdrop` of the `<dialog />` element is pretty much light in my opinion so in this component backdrop color is a bit darker.\
 Default `::backdrop` opacity values:
+
 - 0.32 - light theme
 - 0.48 - dark theme
 
 If you want to change it, just specify this CSS variable declaration with the desired color in the global CSS file or dialog parent component:
+
 ```css
 ::backdrop {
   --dialogBackdropLight: rgba(0,0,0,.32);
@@ -170,7 +183,8 @@ If you want to change it, just specify this CSS variable declaration with the de
 
 <br>To write your own CSS, you can add `*ClassNames` properties which pass selector class names to the respective elements.
 
-#### Additional class names (each of type `string` and `''` default value):
+#### Additional class names (each of type `string` and `''` default value)
+
 Property name               | Description
 ----------------------------|-----------------------------------------------
 **dialogClassNames**        | Adds class names to the `<dialog />`
@@ -188,13 +202,14 @@ These rules will be applied as corresponding elements inline styles.\
 I personally like to keep styles separately and do not flood HTML but it's a personal preference.\
 You can omit the next two styling sets if class name selectors are your way of styling as well.
 
-#### Inline styles rule set (each of type `[key: string]: string | number` and no defaults):
+#### Inline styles rule set (each of type `[key: string]: string | number` and no defaults)
+
 Property name                 | Description
 ------------------------------|-----------------------------------------------------
 **dialogStyles**              | Applies to the `<dialog />`
 **headerStyles**              | Applies to the `<header />`
 **bodyStyles**                | Applies to `children` container
-**footerStyles**              | Applies to the `footer />`
+**footerStyles**              | Applies to the `<footer />`
 **buttonsStyles**             | Applies to predefined "confirm" and "cancel" buttons
 **confirmButtonStyles**       | Applies to predefined "confirm" button
 **cancelButtonStyles**        | Applies to predefined "cancel" button
@@ -205,6 +220,7 @@ Property name                 | Description
 
 Keep in mind that all elements are optional and renders conditionally to eliminate any empty elements in the DOM.\
 So, we have a simple conditional rendering:
+
 - `<header />` renders on this condition `title || showCloseButton`
 - `children` container on passed `children`
 - `<footer />` renders on this condition `confirmButtonText || cancelButtonText || additionalFooterButtons`
@@ -217,7 +233,8 @@ If any of these objects specified `<style />` element will be created and vanill
 I want to keep the component as simple as possible, and I didn't add JS CSS syntax to vanilla CSS syntax converter.\
 So this set of rules should be passed in CSS syntax objects: `buttonsHoverStyles={{ 'background-color': '#1ce' }}`.
 
-#### Buttons interaction styles rule set (each of type `[key: string]: string | number` and no defaults):
+#### Buttons interaction styles rule set (each of type `[key: string]: string | number` and no defaults)
+
 Property name                 | Description
 ------------------------------|-----------------------------------------------------------------------------------
 **buttonsHoverStyles**        | `:hover` and `:focus-visible` styles for predefined "confirm" and "cancel" buttons
@@ -232,6 +249,7 @@ Property name                 | Description
 <br>
 
 #### Bring better UX to your users, use `<dialog />` element!
+
 #### I truly hope that you don't care about IE, Opera Mini, and KaiOS Browser `:)`
 
 <br>
