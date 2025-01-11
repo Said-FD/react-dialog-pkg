@@ -197,4 +197,3 @@ const Dialog = ({ isDialogOpen, setIsDialogOpen, escKeyAction, closeButtonAction
 };
 
 export { Dialog };
-//# sourceMappingURL=index.es.js.map

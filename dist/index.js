@@ -199,4 +199,3 @@ const Dialog = ({ isDialogOpen, setIsDialogOpen, escKeyAction, closeButtonAction
 };
 
 exports.Dialog = Dialog;
-//# sourceMappingURL=index.js.map
