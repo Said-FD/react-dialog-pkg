@@ -21,6 +21,28 @@ Actually, you don't need any third-party components to create a nice, accessible
 Anyway, here is the `<Dialog />` component if you think that you need one `:D`\
 It has simple default styling with two color themes and controls but you can customize it to fit your needs and design.
 
+#### Installation
+
+```bash
+npm install @feeng/react-dialog
+```
+
+Requirements:
+
+- React and React DOM 16.8, 17, 18, or 19
+- A browser or bundler that supports ES2020
+- ES modules. To load the package with `require()`, use Node.js `^20.19.0` or `>=22.12.0`
+
+The package includes TypeScript type declarations. You can use it in JavaScript and TypeScript React.js projects.
+
+#### Upgrade from 1.x
+
+Version 2.0.0 has these breaking changes:
+
+- The package contains only an ES module. The CommonJS build is removed.
+- You can import only from the package root, `@feeng/react-dialog`. Imports of files in `dist/` fail.
+- The build target changed from ES2015 to ES2020.
+
 Simplest example:
 
 ```js
