@@ -1,12 +1,10 @@
-'use strict';
-
-var React = require('react');
+import React, { useRef, useEffect } from 'react';
 
 function styleInject(css, ref) {
   if ( ref === void 0 ) ref = {};
   var insertAt = ref.insertAt;
 
-  if (!css || typeof document === 'undefined') { return; }
+  if (typeof document === 'undefined') { return; }
 
   var head = document.head || document.getElementsByTagName('head')[0];
   var style = document.createElement('style');
@@ -29,7 +27,7 @@ function styleInject(css, ref) {
   }
 }
 
-var css_248z = ".styles-module_light__-Yxpk {\r\n  color-scheme: light;\r\n  --surfaceColorScheme: var(--surfaceColor, #fff);\r\n  --onSurfaceColorScheme: var(--onSurfaceColor, #141414);\r\n  --closeButtonColorScheme: #3d3d3d;\r\n  --closeButtonHoverColorScheme: #f5f5f5;\r\n  --closeButtonActiveColorScheme: #ebebeb;\r\n  --confirmButtonColorScheme: var(--surfaceColor, #fff);\r\n  --confirmButtonBgColorScheme: var(--onSurfaceColor, #141414);\r\n  --confirmButtonHoverBgColorScheme: #3a3a3a;\r\n  --confirmButtonActiveBgColorScheme: var(--onSurfaceColor, #141414);\r\n  --cancelButtonColorScheme: var(--onSurfaceColor, #141414);\r\n  --cancelButtonBgColorScheme: #f5f5f5;\r\n  --cancelButtonHoverBgColorScheme: #ebebeb;\r\n  --cancelButtonActiveBgColorScheme: #e0e0e0;\r\n}\r\n\r\n.styles-module_light__-Yxpk::backdrop {\r\n  --overlayScheme: var(--dialogBackdropLight, rgba(0,0,0,.32));\r\n}\r\n\r\n.styles-module_dark__iZs3I {\r\n  color-scheme: dark;\r\n  --surfaceColorScheme: var(--surfaceColor, #292929);\r\n  --onSurfaceColorScheme: var(--onSurfaceColor, #e0e0e0);\r\n  --closeButtonColorScheme: #d6d6d6;\r\n  --closeButtonHoverColorScheme: #3a3a3a;\r\n  --closeButtonActiveColorScheme: #141414;\r\n  --confirmButtonColorScheme: #141414;\r\n  --confirmButtonBgColorScheme: #f5f5f5;\r\n  --confirmButtonHoverBgColorScheme: #ebebeb;\r\n  --confirmButtonActiveBgColorScheme: var(--onSurfaceColor, #e0e0e0);\r\n  --cancelButtonColorScheme: var(--onSurfaceColor, #e0e0e0);\r\n  --cancelButtonBgColorScheme: #1f1f1f;\r\n  --cancelButtonHoverBgColorScheme: #3a3a3a;\r\n  --cancelButtonActiveBgColorScheme: #141414;\r\n}\r\n\r\n.styles-module_dark__iZs3I::backdrop {\r\n  --overlayScheme: var(--dialogBackdropDark, rgba(0,0,0,.48));\r\n}\r\n\r\n.styles-module_dialog__qMeos,\r\n.styles-module_dialog__qMeos *,\r\n.styles-module_dialog__qMeos::before,\r\n.styles-module_dialog__qMeos::after,\r\n.styles-module_dialog__qMeos ::before,\r\n.styles-module_dialog__qMeos ::after {\r\n  box-sizing: border-box;\r\n}\r\n\r\n.styles-module_dialog__qMeos {\r\n  min-width: var(--minWidth, 320px);\r\n  width: var(--width, 380px);\r\n  max-width: var(--maxWidth, 95dvw);\r\n  padding: 0;\r\n  font-family: var(--fontFamily, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Ubuntu, 'Helvetica Neue', sans-serif);\r\n  color: var(--onSurfaceColorScheme);\r\n  background-color: var(--surfaceColorScheme);\r\n  border: var(--border);\r\n  border-radius: var(--borderRadius, 8px);\r\n  outline: var(--outline);\r\n  box-shadow: var(--boxShadow);\r\n}\r\n\r\n.styles-module_dialog__qMeos::backdrop {\r\n  background-color: var(--overlayScheme);\r\n}\r\n\r\n.styles-module_inner__I39Du {\r\n  position: relative;\r\n  display: flex;\r\n  flex-direction: column;\r\n  min-height: var(--minHeight);\r\n  height: var(--height, auto);\r\n  max-height: var(--maxHeight);\r\n  padding: var(--padding, 1rem);\r\n}\r\n\r\n.styles-module_header__2msgj {\r\n  display: flex;\r\n  gap: 1rem;\r\n  align-items: flex-start;\r\n}\r\n\r\n.styles-module_title__Vedzp {\r\n  margin: 0;\r\n  padding-block-end: 1rem;\r\n  text-wrap: balance;\r\n  font-size: var(--titleFontSize, 1.125rem);\r\n  font-weight: var(--titleFontWeight, 700);\r\n  font-style: var(--titleFontStyle, normal);\r\n  line-height: var(--titleLineHeight, 1.33);\r\n}\r\n\r\n.styles-module_closeButton__hbqbL {\r\n  position: relative;\r\n  top: -0.5rem;\r\n  right: -0.5rem;\r\n  display: flex;\r\n  justify-content: center;\r\n  align-items: center;\r\n  margin-inline-start: auto;\r\n  padding: .5rem;\r\n  color: var(--closeButtonColorScheme);\r\n  background-color: transparent;\r\n  border: none;\r\n  border-radius: var(--closeButtonBorderRadius, 4px);\r\n  cursor: pointer;\r\n  transition:\r\n    color .15s, background-color .15s,\r\n    border-color .15s, outline-color .15s, box-shadow .15s;\r\n}\r\n\r\n.styles-module_closeButton__hbqbL:hover,\r\n.styles-module_closeButton__hbqbL:focus-visible {\r\n  background-color: var(--closeButtonHoverColorScheme);\r\n}\r\n\r\n.styles-module_closeButton__hbqbL:active {\r\n  background-color: var(--closeButtonActiveColorScheme);\r\n}\r\n\r\n.styles-module_body__u1SN8 {\r\n  padding-block-end: 1rem;\r\n}\r\n\r\n.styles-module_dialog__qMeos p {\r\n  margin-block: 0;\r\n  font-weight: var(--paragraphFontWeight, 500);\r\n  line-height: var(--paragraphLineHeight, 1.5);\r\n}\r\n\r\n.styles-module_footer__0lM5Y {\r\n  display: flex;\r\n  flex-direction: var(--footerDirection, row);\r\n  justify-content: var(--buttonsAlign, flex-end);\r\n  gap: .5rem;\r\n  margin-block-start: auto;\r\n  padding-block-start: 1rem;\r\n}\r\n\r\n.styles-module_footer__0lM5Y button {\r\n  display: flex;\r\n  justify-content: center;\r\n  align-items: center;\r\n  padding: .5rem 1rem;\r\n  font-family: inherit;\r\n  font-size: .875rem;\r\n  font-weight: 500;\r\n  line-height: var(--actionButtonLineHeight, 1.71);\r\n  border: none;\r\n  border-radius: 4px;\r\n  cursor: pointer;\r\n  transition:\r\n    color .15s, background-color .15s,\r\n    border-color .15s, outline-color .15s, box-shadow .15s;\r\n}\r\n\r\n.styles-module_footer__0lM5Y button:disabled {\r\n  pointer-events: none;\r\n  opacity: .32;\r\n}\r\n\r\n.styles-module_footerStretch__Pvoje button {\r\n  flex: 1;\r\n}\r\n\r\n.styles-module_confirmButton__3eAkF {\r\n  color: var(--confirmButtonColorScheme);\r\n  background-color: var(--confirmButtonBgColorScheme);\r\n}\r\n\r\n.styles-module_confirmButton__3eAkF:hover,\r\n.styles-module_confirmButton__3eAkF:focus-visible {\r\n  background-color: var(--confirmButtonHoverBgColorScheme);\r\n}\r\n\r\n.styles-module_confirmButton__3eAkF:active {\r\n  background-color: var(--confirmButtonActiveBgColorScheme);\r\n}\r\n\r\n.styles-module_cancelButton__uWYiO {\r\n  color: var(--cancelButtonColorScheme);\r\n  background-color: var(--cancelButtonBgColorScheme);\r\n}\r\n\r\n.styles-module_cancelButton__uWYiO:hover,\r\n.styles-module_cancelButton__uWYiO:focus-visible {\r\n  background-color: var(--cancelButtonHoverBgColorScheme);\r\n}\r\n\r\n.styles-module_cancelButton__uWYiO:active {\r\n  background-color: var(--cancelButtonActiveBgColorScheme);\r\n}\r\n";
+var css_248z = ".styles-module_light__-Yxpk {\n  color-scheme: light;\n  --surfaceColorScheme: var(--surfaceColor, #fff);\n  --onSurfaceColorScheme: var(--onSurfaceColor, #141414);\n  --closeButtonColorScheme: #3d3d3d;\n  --closeButtonHoverColorScheme: #f5f5f5;\n  --closeButtonActiveColorScheme: #ebebeb;\n  --confirmButtonColorScheme: var(--surfaceColor, #fff);\n  --confirmButtonBgColorScheme: var(--onSurfaceColor, #141414);\n  --confirmButtonHoverBgColorScheme: #3a3a3a;\n  --confirmButtonActiveBgColorScheme: var(--onSurfaceColor, #141414);\n  --cancelButtonColorScheme: var(--onSurfaceColor, #141414);\n  --cancelButtonBgColorScheme: #f5f5f5;\n  --cancelButtonHoverBgColorScheme: #ebebeb;\n  --cancelButtonActiveBgColorScheme: #e0e0e0;\n}\n\n.styles-module_light__-Yxpk::backdrop {\n  --overlayScheme: var(--dialogBackdropLight, rgba(0,0,0,.32));\n}\n\n.styles-module_dark__iZs3I {\n  color-scheme: dark;\n  --surfaceColorScheme: var(--surfaceColor, #292929);\n  --onSurfaceColorScheme: var(--onSurfaceColor, #e0e0e0);\n  --closeButtonColorScheme: #d6d6d6;\n  --closeButtonHoverColorScheme: #3a3a3a;\n  --closeButtonActiveColorScheme: #141414;\n  --confirmButtonColorScheme: #141414;\n  --confirmButtonBgColorScheme: #f5f5f5;\n  --confirmButtonHoverBgColorScheme: #ebebeb;\n  --confirmButtonActiveBgColorScheme: var(--onSurfaceColor, #e0e0e0);\n  --cancelButtonColorScheme: var(--onSurfaceColor, #e0e0e0);\n  --cancelButtonBgColorScheme: #1f1f1f;\n  --cancelButtonHoverBgColorScheme: #3a3a3a;\n  --cancelButtonActiveBgColorScheme: #141414;\n}\n\n.styles-module_dark__iZs3I::backdrop {\n  --overlayScheme: var(--dialogBackdropDark, rgba(0,0,0,.48));\n}\n\n.styles-module_dialog__qMeos,\n.styles-module_dialog__qMeos *,\n.styles-module_dialog__qMeos::before,\n.styles-module_dialog__qMeos::after,\n.styles-module_dialog__qMeos ::before,\n.styles-module_dialog__qMeos ::after {\n  box-sizing: border-box;\n}\n\n.styles-module_dialog__qMeos {\n  min-width: var(--minWidth, 320px);\n  width: var(--width, 380px);\n  max-width: var(--maxWidth, 95dvw);\n  padding: 0;\n  font-family: var(--fontFamily, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Ubuntu, 'Helvetica Neue', sans-serif);\n  color: var(--onSurfaceColorScheme);\n  background-color: var(--surfaceColorScheme);\n  border: var(--border);\n  border-radius: var(--borderRadius, 8px);\n  outline: var(--outline);\n  box-shadow: var(--boxShadow);\n}\n\n.styles-module_dialog__qMeos::backdrop {\n  background-color: var(--overlayScheme);\n}\n\n.styles-module_inner__I39Du {\n  position: relative;\n  display: flex;\n  flex-direction: column;\n  min-height: var(--minHeight);\n  height: var(--height, auto);\n  max-height: var(--maxHeight);\n  padding: var(--padding, 1rem);\n}\n\n.styles-module_header__2msgj {\n  display: flex;\n  gap: 1rem;\n  align-items: flex-start;\n}\n\n.styles-module_title__Vedzp {\n  margin: 0;\n  padding-block-end: 1rem;\n  text-wrap: balance;\n  font-size: var(--titleFontSize, 1.125rem);\n  font-weight: var(--titleFontWeight, 700);\n  font-style: var(--titleFontStyle, normal);\n  line-height: var(--titleLineHeight, 1.33);\n}\n\n.styles-module_closeButton__hbqbL {\n  position: relative;\n  top: -0.5rem;\n  right: -0.5rem;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  margin-inline-start: auto;\n  padding: .5rem;\n  color: var(--closeButtonColorScheme);\n  background-color: transparent;\n  border: none;\n  border-radius: var(--closeButtonBorderRadius, 4px);\n  cursor: pointer;\n  transition:\n    color .15s, background-color .15s,\n    border-color .15s, outline-color .15s, box-shadow .15s;\n}\n\n.styles-module_closeButton__hbqbL:hover,\n.styles-module_closeButton__hbqbL:focus-visible {\n  background-color: var(--closeButtonHoverColorScheme);\n}\n\n.styles-module_closeButton__hbqbL:active {\n  background-color: var(--closeButtonActiveColorScheme);\n}\n\n.styles-module_body__u1SN8 {\n  padding-block-end: 1rem;\n}\n\n.styles-module_dialog__qMeos p {\n  margin-block: 0;\n  font-weight: var(--paragraphFontWeight, 500);\n  line-height: var(--paragraphLineHeight, 1.5);\n}\n\n.styles-module_footer__0lM5Y {\n  display: flex;\n  flex-direction: var(--footerDirection, row);\n  justify-content: var(--buttonsAlign, flex-end);\n  gap: .5rem;\n  margin-block-start: auto;\n  padding-block-start: 1rem;\n}\n\n.styles-module_footer__0lM5Y button {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  padding: .5rem 1rem;\n  font-family: inherit;\n  font-size: .875rem;\n  font-weight: 500;\n  line-height: var(--actionButtonLineHeight, 1.71);\n  border: none;\n  border-radius: 4px;\n  cursor: pointer;\n  transition:\n    color .15s, background-color .15s,\n    border-color .15s, outline-color .15s, box-shadow .15s;\n}\n\n.styles-module_footer__0lM5Y button:disabled {\n  pointer-events: none;\n  opacity: .32;\n}\n\n.styles-module_footerStretch__Pvoje button {\n  flex: 1;\n}\n\n.styles-module_confirmButton__3eAkF {\n  color: var(--confirmButtonColorScheme);\n  background-color: var(--confirmButtonBgColorScheme);\n}\n\n.styles-module_confirmButton__3eAkF:hover,\n.styles-module_confirmButton__3eAkF:focus-visible {\n  background-color: var(--confirmButtonHoverBgColorScheme);\n}\n\n.styles-module_confirmButton__3eAkF:active {\n  background-color: var(--confirmButtonActiveBgColorScheme);\n}\n\n.styles-module_cancelButton__uWYiO {\n  color: var(--cancelButtonColorScheme);\n  background-color: var(--cancelButtonBgColorScheme);\n}\n\n.styles-module_cancelButton__uWYiO:hover,\n.styles-module_cancelButton__uWYiO:focus-visible {\n  background-color: var(--cancelButtonHoverBgColorScheme);\n}\n\n.styles-module_cancelButton__uWYiO:active {\n  background-color: var(--cancelButtonActiveBgColorScheme);\n}\n";
 var styles = {"light":"styles-module_light__-Yxpk","dark":"styles-module_dark__iZs3I","dialog":"styles-module_dialog__qMeos","inner":"styles-module_inner__I39Du","header":"styles-module_header__2msgj","title":"styles-module_title__Vedzp","closeButton":"styles-module_closeButton__hbqbL","body":"styles-module_body__u1SN8","footer":"styles-module_footer__0lM5Y","footerStretch":"styles-module_footerStretch__Pvoje","confirmButton":"styles-module_confirmButton__3eAkF","cancelButton":"styles-module_cancelButton__uWYiO"};
 styleInject(css_248z);
 
@@ -47,9 +45,9 @@ const getFooterButtonsAlign = (align) => {
 const getButtonStyles = (styles, order) => {
     let buttonStyles = {};
     if (styles)
-        buttonStyles = Object.assign({}, styles);
+        buttonStyles = { ...styles };
     if (order)
-        buttonStyles = Object.assign(Object.assign({}, styles), { order });
+        buttonStyles = { ...styles, order };
     return buttonStyles;
 };
 const convertToVanillaCSS = (styles) => {
@@ -98,15 +96,15 @@ const getStyleElementCSS = (classNames, userStyles) => {
     return mergeVanillaCSS(styles, classNames);
 };
 const Dialog = ({ isDialogOpen, setIsDialogOpen, escKeyAction, closeButtonAction, confirmButtonAction, cancelButtonAction, dialogCloseAction, children, theme = 'light', dialogClassNames, innerClassNames, headerClassNames, titleClassNames, closeButtonClassNames, bodyClassNames, footerClassNames, confirmButtonClassNames, cancelButtonClassNames, title, confirmButtonText, cancelButtonText, showCloseButton = true, closeOnClickOutside = false, isConfirmButtonDisabled = false, isCancelButtonDisabled = false, minWidth, width, maxWidth, minHeight, height, maxHeight, padding, fontFamily, surfaceColor, onSurfaceColor, border, borderRadius, outline, boxShadow, titleFontSize, titleFontWeight, titleFontStyle, titleLineHeight, dialogStyles, headerStyles, bodyStyles, footerStyles, footerDirection, buttonsAlign, buttonsStyles, buttonsHoverStyles, buttonsActiveStyles, confirmButtonStyles, confirmButtonHoverStyles, confirmButtonActiveStyles, confirmButtonAriaLabel, confirmButtonOrder, cancelButtonStyles, cancelButtonHoverStyles, cancelButtonActiveStyles, cancelButtonAriaLabel, cancelButtonOrder, closeButtonStyles, closeButtonHoverStyles, closeButtonActiveStyles, closeButtonIcon, closeButtonIconStyles, closeButtonAriaLabel = 'close dialog', additionalFooterButtons, }) => {
-    const dialogRef = React.useRef(null);
-    const innerRef = React.useRef(null);
-    React.useEffect(() => {
+    const dialogRef = useRef(null);
+    const innerRef = useRef(null);
+    useEffect(() => {
         if (dialogRef.current && isDialogOpen)
             dialogRef.current.showModal();
         if (dialogRef.current && !isDialogOpen)
             dialogRef.current.close();
     }, [dialogRef, isDialogOpen]);
-    React.useEffect(() => {
+    useEffect(() => {
         if (closeOnClickOutside) {
             const callback = (event) => {
                 if (innerRef.current && !innerRef.current.contains(event.target)) {
@@ -118,8 +116,20 @@ const Dialog = ({ isDialogOpen, setIsDialogOpen, escKeyAction, closeButtonAction
                 document.removeEventListener('pointerdown', callback);
             };
         }
-    }, [innerRef]);
-    const dialogUserStyles = Object.assign(Object.assign({}, dialogStyles), { '--minWidth': minWidth, '--width': width, '--maxWidth': maxWidth, '--fontFamily': fontFamily, '--surfaceColor': surfaceColor, '--onSurfaceColor': onSurfaceColor, '--border': border, '--borderRadius': borderRadius, '--outline': outline, '--boxShadow': boxShadow });
+    }, [closeOnClickOutside, setIsDialogOpen]);
+    const dialogUserStyles = {
+        ...dialogStyles,
+        '--minWidth': minWidth,
+        '--width': width,
+        '--maxWidth': maxWidth,
+        '--fontFamily': fontFamily,
+        '--surfaceColor': surfaceColor,
+        '--onSurfaceColor': onSurfaceColor,
+        '--border': border,
+        '--borderRadius': borderRadius,
+        '--outline': outline,
+        '--boxShadow': boxShadow,
+    };
     const innerUserStyles = {
         '--minHeight': minHeight,
         '--height': height,
@@ -145,9 +155,19 @@ const Dialog = ({ isDialogOpen, setIsDialogOpen, escKeyAction, closeButtonAction
         closeButtonHoverStyles,
         closeButtonActiveStyles,
     });
-    const footerUserStyles = Object.assign(Object.assign(Object.assign({}, footerButtonsAlign), footerStyles), { '--footerDirection': footerDirection });
-    const confirmButtonUserStyles = Object.assign(Object.assign({}, buttonsStyles), confirmActionButtonStyles);
-    const cancelButtonUserStyles = Object.assign(Object.assign({}, buttonsStyles), cancelActionButtonStyles);
+    const footerUserStyles = {
+        ...footerButtonsAlign,
+        ...footerStyles,
+        '--footerDirection': footerDirection,
+    };
+    const confirmButtonUserStyles = {
+        ...buttonsStyles,
+        ...confirmActionButtonStyles,
+    };
+    const cancelButtonUserStyles = {
+        ...buttonsStyles,
+        ...cancelActionButtonStyles,
+    };
     const handleCloseEvent = () => {
         if (dialogCloseAction)
             dialogCloseAction();
@@ -198,4 +218,4 @@ const Dialog = ({ isDialogOpen, setIsDialogOpen, escKeyAction, closeButtonAction
                         ? ` ${confirmButtonClassNames}` : ''}` }, confirmButtonText)))))));
 };
 
-exports.Dialog = Dialog;
+export { Dialog };

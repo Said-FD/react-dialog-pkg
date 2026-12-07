@@ -240,7 +240,7 @@ export const Dialog = ({
         document.removeEventListener('pointerdown', callback);
       };
     }
-  }, [innerRef]);
+  }, [closeOnClickOutside, setIsDialogOpen]);
 
   const dialogUserStyles = {
     ...dialogStyles,
